@@ -27,6 +27,21 @@ Method specification: [The did:jmdt method](https://docs.jmdt.io/docs/did-jmdt-m
 Errors follow DID Resolution: `invalidDid` (400), `notFound` (404),
 `methodNotSupported` (501), `internalError` (500).
 
+## Use with the Universal Resolver
+
+This repository holds the driver only. The resolver lists it, like every
+other method, by its image and settings, with no driver code in the resolver
+repository:
+
+- `docker-compose.yml`: service `driver-did-jmdt`, image
+  `ghcr.io/jupitermetalabs/uni-resolver-driver-did-jmdt:0.1.0`, port `8199:8080`
+- `uni-resolver-web/src/main/resources/application.yml`: the `did:jmdt` and
+  `did:jmdn` patterns, pointing at `http://driver-did-jmdt:8080/`
+- `.env`: `uniresolver_driver_did_jmdt_rpc_url` and `uniresolver_driver_did_jmdt_chain_id`
+- `README.md`: the driver table row
+
+The image has to be published before a resolver can pull it.
+
 ## Configuration
 
 | Variable | Default | Meaning |

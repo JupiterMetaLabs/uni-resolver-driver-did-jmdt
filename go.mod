@@ -1,4 +1,4 @@
-module github.com/JupiterMetaLabs/universal-resolver/driver-did-jmdt
+module github.com/JupiterMetaLabs/uni-resolver-driver-did-jmdt
 
 go 1.26.0
 
