@@ -7,6 +7,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/driver-did-jmdt .
 
 FROM gcr.io/distroless/static-debian12:nonroot
+LABEL org.opencontainers.image.source=https://github.com/JupiterMetaLabs/uni-resolver-driver-did-jmdt
 COPY --from=build /out/driver-did-jmdt /driver-did-jmdt
 EXPOSE 8080
 USER nonroot:nonroot
