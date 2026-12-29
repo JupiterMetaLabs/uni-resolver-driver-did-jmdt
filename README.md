@@ -79,3 +79,7 @@ DID, `-32000` for a read failure, `-32601` on a node without the method).
   lookups yet").
 - JMDN itself only writes `did:jmdt:metamask:` records. `did:jmdt:superj:`
   identifiers resolve only if the node holds a record with that exact DID.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
